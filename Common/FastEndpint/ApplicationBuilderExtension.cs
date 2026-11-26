@@ -1,4 +1,4 @@
-﻿using Common.Middleware;
+using Common.Middleware;
 using FastEndpoints.Swagger;
 using Microsoft.AspNetCore.Builder;
 
@@ -11,10 +11,15 @@ public static class ApplicationBuilderExtension
         app.UseMiddleware<TraceIdMiddleware>();
         app.UseGlobalExceptionHandler();
         app.UseHttpsRedirection();
+
+        app.UseDefaultFiles();
+        app.UseStaticFiles();
+
         app.UseAuthentication();
         app.UseAuthorization();
         app.UseFastEndpoints();
         app.UseSwaggerGen();
+
         return app;
     }
 }
