@@ -10,32 +10,18 @@ public partial class HttpClientService
         var headers = client.DefaultRequestHeaders
             .Concat(request.Headers)
             .Concat(request.Content?.Headers ?? Enumerable.Empty<KeyValuePair<string, IEnumerable<string>>>())
-            .Select(header => $"{header.Key}: {string.Join(", ", header.Value)}");
+            .Select(x => $"{x.Key}: {string.Join(", ", x.Value)}").ToArray();
 
-        logger.LogInformation(
-            $"""
-        Sending HTTP request:
-        Method : {request.Method.Method}
-        URL    : {request.RequestUri}
-        Headers: {string.Join(Environment.NewLine, headers)}
-        Body   : {bodyJson ?? "<empty>"}
-        """);
+        var requestLog = new { Type = "HTTP request", Method = request.Method.Method, Url = request.RequestUri?.ToString(), Headers = headers, Body = bodyJson };
+        logger.LogInfo(requestLog);
     }
 
     private void LogResponse(HttpRequestMessage request, HttpResponseMessage response, string? responseContent, Stopwatch watch)
     {
         watch.Stop();
-        logger.LogInformation(
-            $"""
-        Received HTTP response:
-        Request URL  : {request.RequestUri}
-        Response URL : {response.RequestMessage?.RequestUri}
-        Status Code  : {(int)response.StatusCode}
-        Reason Phrase: {response.ReasonPhrase}
-        Headers      : {response.Headers}
-        Body         : {responseContent}
-        Duration     : {watch.ElapsedMilliseconds} ms
-        """);
+        var headers = response.Headers.Select(x => $"{x.Key}: {string.Join(", ", x.Value)}").ToArray();
+        var responseLog = new { Type = "HTTP response", RequestUrl = request.RequestUri?.ToString(), ResponseUrl = response.RequestMessage?.RequestUri?.ToString(), StatusCode = (int)response.StatusCode, response.ReasonPhrase, Headers = headers, Body = responseContent, DurationMs = watch.ElapsedMilliseconds };
+        logger.LogInfo(responseLog);
     }
 }
 

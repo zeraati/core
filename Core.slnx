@@ -1,4 +1,7 @@
 <Solution>
-  <Project Path="App/App.csproj" Id="e09fd90f-ed50-4bd3-9124-781ecd67b0e6" />
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+  </Folder>
+  <Project Path="App/App.csproj" />
   <Project Path="Common/Common.csproj" />
 </Solution>

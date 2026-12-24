@@ -12,4 +12,4 @@ public partial class Response<T>: Response
     public T? Data { get; private set; }
 }
 
-public sealed record ApiError(string Message,string? Field = null);
+public sealed record ApiError(string FieldMessage, object? Value = null);

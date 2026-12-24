@@ -2,5 +2,5 @@
 public class BaseEntity
 {
     public long Id { get; set; }
-    public DateTime ModifiedAt { get; protected set; } =DateTime.Now;
+    public DateTimeOffset ModifiedAt { get; protected set; }
 }

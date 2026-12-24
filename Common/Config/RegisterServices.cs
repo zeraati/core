@@ -4,21 +4,31 @@ using Common.HttpClient;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.DependencyInjection;
 using Common.Broker;
+using Common.Auth;
 
 namespace Common;
 
 public static partial class ServiceConfig
 {
-    public static IServiceCollection AddApplicationService(this IServiceCollection services, params Assembly[] assemblies)
+    public static IServiceCollection AddApplicationService(this IServiceCollection services, string[] corsOrigins, params Assembly[] assemblies)
     {
+        services.AddCors(options => options.AddDefaultPolicy(policy => policy
+            .WithOrigins(corsOrigins)
+            .WithMethods("POST")
+            .WithHeaders("Content-Type", "Authorization")));
+
         services
             .AddMemoryCache()
             .AddFastEndpoints()
             .AddHttpContextAccessor()
             .AddHttpClient<HttpClientService>().Services
             .AddAuthConfig()
-            .AddSwaggerConfig();
+            .AddSwaggerConfig(addApiKey:true);
 
+        services.AddHttpClient(AuthService.SyncClientName)
+            .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false })
+            .RedactLoggedHeaders(new[] { "X-Api-Key" });
+        services.AddScoped<AuthService>();
         services.AddScoped<BrokerService>();
         foreach (var assembly in assemblies.Append(Assembly.GetCallingAssembly()).Distinct())
         {

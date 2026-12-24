@@ -1,5 +1,6 @@
 ﻿using System.Net;
 using System.Text.Json;
+using Common.Extension;
 
 namespace Common.HttpClient;
 
@@ -27,7 +28,7 @@ public class HttpClientResponse<TResponse> : HttpClientResponse
     public override async Task Set(HttpResponseMessage response, CancellationToken cancellation)
     {
         await base.Set(response, cancellation);
-        if (IsSuccess == false || string.IsNullOrWhiteSpace(ResponseContent)) return;
+        if (IsSuccess == false || ResponseContent.Empty()) return;
 
         string? provider = typeof(TResponse).FullName?.Contains("Bale.") == true ? "bale": null;
         try { Response = Json.Deserialize<TResponse>(ResponseContent,provider); }

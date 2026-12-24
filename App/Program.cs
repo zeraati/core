@@ -1,19 +1,21 @@
 global using Common;
 global using FastEndpoints;
 global using Microsoft.EntityFrameworkCore;
-global using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 using App;
-using Common.HttpClient;
-using FastEndpoints.Swagger;
+using App.Feature;
 
 var builder = WebApplication.CreateBuilder(args);
-
 builder.Services
-    .AddApplicationService()
-    .AddDbConfig<AppDbContext>(builder.Configuration);
+    .AddApplicationService(AppConfig.CorsOrigins)
+    .AddAuthApiKeyConfig<ApiKeyHandler>()
+    .AddDbConfig<AppDbContext>(builder.Configuration)
+    .AddLoginRateLimit();
+
 
 var app = builder.Build();
-app.UseApplicationPipeline();
-
+app.UseApplicationPipeline(AppConfig.AppName, enableRateLimiting: true);
 app.Run();
+
+
+

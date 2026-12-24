@@ -7,10 +7,15 @@ namespace Common;
 
 public static partial class ServiceConfig
 {
-    public static IServiceCollection AddDbConfig<T>(this IServiceCollection services,IConfiguration configuration) where T : DbContext
+    public static IServiceCollection AddDbConfig<T>(this IServiceCollection services, IConfiguration configuration) where T : DbContext
     {
         var connection = configuration["ConnectionString"]!;
-        services.AddDbContextPool<T>(x => x.UseSqlServer(GetConnectionString(connection)));
+        var modifiedAtInterceptor = new ModifiedAtInterceptor();
+        services.AddDbContextPool<T>(x =>
+        {
+            x.UseSqlServer(GetConnectionString(connection));
+            x.AddInterceptors(modifiedAtInterceptor);
+        });
         return services;
     }
 

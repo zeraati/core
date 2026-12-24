@@ -5,32 +5,37 @@
 		<Nullable>enable</Nullable>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<SatelliteResourceLanguages>en</SatelliteResourceLanguages>
-		<EnableCleanPublish>true</EnableCleanPublish>
+		<EnableCleanPublish>false</EnableCleanPublish>
 		<IsTransformWebConfigDisabled>$(EnableCleanPublish)</IsTransformWebConfigDisabled>
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="11.0.0">
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.15">
 			<PrivateAssets>all</PrivateAssets>
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>
-		<PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="11.0.0">
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.15">
 			<PrivateAssets>all</PrivateAssets>
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>
 	</ItemGroup>
 
-	<ItemGroup>
-		<ProjectReference Include="..\Common\Common.csproj" />
-	</ItemGroup>
-
-	
 	<Target Name="CleanPublishFiles" AfterTargets="Publish" Condition="'$(EnableCleanPublish)' == 'true' and '$(PublishDir)' != '' and Exists('$(PublishDir)')">
 		<ItemGroup>
-			<FilesToDelete Include="$(PublishDir)*" Exclude="$(PublishDir)App*" />
+			<FilesToDelete Include="$(PublishDir)*" Exclude="$(PublishDir)App*;$(PublishDir)Common.dll;$(PublishDir)deploy.bat" />
 			<FilesToDelete Include="$(PublishDir)appsettings.json;$(PublishDir)appsettings.Development.json" />
 		</ItemGroup>
 		<Delete Files="@(FilesToDelete)" />
 	</Target>
+	
+	<ItemGroup>
+		<ProjectReference Include="..\Common\Common.csproj" />
+	</ItemGroup>
+	
+	<ItemGroup>
+	  <None Update="deploy.bat">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </None>
+	</ItemGroup>
 
 </Project>

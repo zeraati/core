@@ -21,7 +21,7 @@ public static class GlobalExceptionHandler
 
                 var exception = feature.Error;
                 var logger = ctx.RequestServices.GetRequiredService<ILoggerFactory>().CreateLogger(nameof(GlobalExceptionHandler));
-                logger.LogError(exception, "Unhandled exception at {Path}", ctx.Request.Path);
+                logger.LogException(exception);
                 ctx.Response.StatusCode = StatusCodes.Status500InternalServerError;
 
                 var message = useGenericReason ? "An unexpected error has occurred." : exception.Message;
