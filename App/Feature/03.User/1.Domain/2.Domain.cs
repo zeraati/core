@@ -16,6 +16,13 @@ public partial class User
 
     public void ChangePassword(string password) => PasswordHash = HashPassword(password);
 
+    public void Update(string firstName, string lastName, string mobile)
+    {
+        FirstName = firstName;
+        LastName = lastName;
+        Mobile = mobile;
+    }
+
     public bool VerifyPassword(string password)=> CryptographicOperations.FixedTimeEquals(HashPassword(password), PasswordHash);
 
     private byte[] HashPassword(string password)
