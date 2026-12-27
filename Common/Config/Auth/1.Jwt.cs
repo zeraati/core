@@ -11,12 +11,12 @@ public static partial class ServiceConfig
 
     public static IServiceCollection AddAuthConfig(this IServiceCollection services)
     {
-        var key = nameof(Common) + "/jwt-private-key.pem";
+        var key = "jwt-private-key.pem";
         if (File.Exists(key))
         {
             services.Configure<JwtCreationOptions>(x =>
             {
-                x.SigningKey = File.ReadAllText("Common/jwt-private-key.pem");
+                x.SigningKey = File.ReadAllText(key);
                 x.SigningStyle = TokenSigningStyle.Asymmetric;
                 x.SigningAlgorithm = SecurityAlgorithms.RsaSha256;
                 x.Issuer = Issuer;
@@ -25,12 +25,12 @@ public static partial class ServiceConfig
             });
         }
 
-        key = nameof(Common) + "/jwt-public-key.pem";
+        key = "jwt-public-key.pem";
         if (File.Exists(key))
         {
             services.Configure<JwtSigningOptions>(x =>
             {
-                x.SigningKey = File.ReadAllText("Common/jwt-public-key.pem");
+                x.SigningKey = File.ReadAllText(key);
                 x.KeyIsPemEncoded = true;
                 x.SigningStyle = TokenSigningStyle.Asymmetric;
             });
