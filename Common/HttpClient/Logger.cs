@@ -12,7 +12,7 @@ public partial class HttpClientService
             .Concat(request.Content?.Headers ?? Enumerable.Empty<KeyValuePair<string, IEnumerable<string>>>())
             .Select(x => $"{x.Key}: {string.Join(", ", x.Value)}").ToArray();
 
-        var requestLog = new { Type = "HTTP request", Method = request.Method.Method, Url = request.RequestUri?.ToString(), Headers = headers, Body = bodyJson };
+        var requestLog = new { Type = "HTTP request", request.Method.Method, Url = request.RequestUri?.ToString(), Headers = headers, Body = bodyJson };
         logger.LogInfo(requestLog);
     }
 
