@@ -23,7 +23,7 @@ public static partial class ServiceConfig
             .AddAuthConfig()
             .AddSwaggerConfig(addApiKey:true);
 
-        services.AddHttpClient(AuthService.SyncClientName);
+        services.AddHttpClient();
         services.AddScoped<AuthService>();
         services.AddScoped<BrokerService>();
         foreach (var assembly in assemblies.Append(Assembly.GetCallingAssembly()).Distinct())
