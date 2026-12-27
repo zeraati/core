@@ -12,10 +12,8 @@ public static partial class ServiceConfig
 {
     public static IServiceCollection AddApplicationService(this IServiceCollection services, string[] corsOrigins, params Assembly[] assemblies)
     {
-        services.AddCors(options => options.AddDefaultPolicy(policy => policy
-            .WithOrigins(corsOrigins)
-            .WithMethods("POST")
-            .WithHeaders("Content-Type", "Authorization")));
+        services.AddCors(options => options.AddDefaultPolicy(policy => 
+            policy.WithOrigins(corsOrigins).WithMethods("POST").WithHeaders("Content-Type", "Authorization")));
 
         services
             .AddMemoryCache()
@@ -25,9 +23,7 @@ public static partial class ServiceConfig
             .AddAuthConfig()
             .AddSwaggerConfig(addApiKey:true);
 
-        services.AddHttpClient(AuthService.SyncClientName)
-            .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false })
-            .RedactLoggedHeaders(new[] { "X-Api-Key" });
+        services.AddHttpClient(AuthService.SyncClientName);
         services.AddScoped<AuthService>();
         services.AddScoped<BrokerService>();
         foreach (var assembly in assemblies.Append(Assembly.GetCallingAssembly()).Distinct())
