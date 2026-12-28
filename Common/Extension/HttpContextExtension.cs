@@ -9,7 +9,7 @@ public static class HttpContextExtension
     public static string? Token(this HttpContext context)
     {
         var isBearer = AuthenticationHeaderValue.TryParse(context.Request.Headers.Authorization.ToString(), out var authorization)
-            && string.Equals(authorization.Scheme, Authentication.JwtBearerScheme, StringComparison.OrdinalIgnoreCase);
+            && string.Equals(authorization.Scheme, "Bearer", StringComparison.OrdinalIgnoreCase);
         return isBearer ? authorization?.Parameter : null;
     }
 }

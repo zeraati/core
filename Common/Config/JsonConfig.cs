@@ -3,6 +3,7 @@ using System.Text.Encodings.Web;
 using System.Text.Json.Serialization;
 
 namespace Common;
+
 public partial class JsonConfig
 {
     public static readonly JsonSerializerOptions Serializer = new()
