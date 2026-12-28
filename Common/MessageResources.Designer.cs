@@ -61,6 +61,15 @@ namespace Common {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to کلید احرازهویت.
+        /// </summary>
+        public static string ApiKey {
+            get {
+                return ResourceManager.GetString("ApiKey", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to نام برنامه.
         /// </summary>
         public static string AppName {
@@ -187,6 +196,15 @@ namespace Common {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to نام.
+        /// </summary>
+        public static string Name {
+            get {
+                return ResourceManager.GetString("Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to هیچ مشترکی برای این موضوع وجود ندارد..
         /// </summary>
         public static string NoSubscribersForTopic {
@@ -273,6 +291,15 @@ namespace Common {
         public static string Sell {
             get {
                 return ResourceManager.GetString("Sell", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to کلید احرازهویت مبدأ.
+        /// </summary>
+        public static string SourceApiKey {
+            get {
+                return ResourceManager.GetString("SourceApiKey", resourceCulture);
             }
         }
         

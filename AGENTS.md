@@ -38,4 +38,5 @@
 
 # Git Workflow
 
-- When I say "کامیت", create separate commits for logical changes, then pull and push the current branch without force pushing.
+- When I say "کامیت", inspect all changes and create a separate commit for each logical topic, staging individual hunks where necessary and reviewing each staged diff before committing.
+- After committing, pull and push the current branch without force pushing.

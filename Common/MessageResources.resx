@@ -225,4 +225,10 @@
   <data name="InvalidApiKey" xml:space="preserve">
     <value>کلید دسترسی نامعتبر است.</value>
   </data>
+  <data name="ApiKey" xml:space="preserve">
+    <value>کلید احرازهویت</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>نام</value>
+  </data>
 </root>
