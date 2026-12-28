@@ -25,7 +25,7 @@ public partial class User
 
     public bool VerifyPassword(string password)=> CryptographicOperations.FixedTimeEquals(HashPassword(password), PasswordHash);
 
-    private byte[] HashPassword(string password)
+    private static byte[] HashPassword(string password)
     {
         return Rfc2898DeriveBytes.Pbkdf2(Encoding.UTF8.GetBytes(password), Array.Empty<byte>(),
             iterations:600_000, HashAlgorithmName.SHA256, outputLength:32);
