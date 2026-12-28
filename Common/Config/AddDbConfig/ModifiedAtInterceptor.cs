@@ -16,7 +16,7 @@ public class ModifiedAtInterceptor : SaveChangesInterceptor
     {
         if (context == null) return;
 
-        var now = DateTimeOffset.UtcNow;
+        var now = DateTime.UtcNow;
         foreach (var entry in context.ChangeTracker.Entries<BaseEntity>())
         {
             if (entry.State == EntityState.Added || entry.State == EntityState.Modified)
