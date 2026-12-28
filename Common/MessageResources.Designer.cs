@@ -61,33 +61,6 @@ namespace Common {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to شناسه کلید احرازهویت.
-        /// </summary>
-        public static string ApiKeyId {
-            get {
-                return ResourceManager.GetString("ApiKeyId", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to برای این برنامه دسترسی تعریف شده است؛ تغییر نام یا حذف برنامه امکان‌پذیر نیست..
-        /// </summary>
-        public static string ApplicationHasDefinedPermissions {
-            get {
-                return ResourceManager.GetString("ApplicationHasDefinedPermissions", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to شناسه برنامه.
-        /// </summary>
-        public static string ApplicationId {
-            get {
-                return ResourceManager.GetString("ApplicationId", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to نام برنامه.
         /// </summary>
         public static string AppName {
@@ -111,24 +84,6 @@ namespace Common {
         public static string Buy {
             get {
                 return ResourceManager.GetString("Buy", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to برنامهٔ مبدأ هیچ دسترسی‌ای ندارد؛ جایگزینی دسترسی‌های مقصد انجام نشد..
-        /// </summary>
-        public static string CannotReplaceAppPermissionsFromEmptySource {
-            get {
-                return ResourceManager.GetString("CannotReplaceAppPermissionsFromEmptySource", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to کاربر مبدأ هیچ دسترسی‌ای ندارد؛ جایگزینی دسترسی‌های مقصد انجام نشد..
-        /// </summary>
-        public static string CannotReplacePermissionsFromEmptySource {
-            get {
-                return ResourceManager.GetString("CannotReplacePermissionsFromEmptySource", resourceCulture);
             }
         }
         
@@ -187,15 +142,6 @@ namespace Common {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to نام برنامه باید ۱ تا {0} نویسه لاتین، عدد، خط تیره یا زیرخط باشد..
-        /// </summary>
-        public static string InvalidApplicationName {
-            get {
-                return ResourceManager.GetString("InvalidApplicationName", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to نام کاربری یا رمز عبور اشتباه است..
         /// </summary>
         public static string InvalidCredentials {
@@ -210,15 +156,6 @@ namespace Common {
         public static string InvalidMobileFormat {
             get {
                 return ResourceManager.GetString("InvalidMobileFormat", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to کد مجوز باید حداکثر ۱۶۰ نویسه از حروف لاتین، عدد، نقطه، خط تیره یا زیرخط باشد..
-        /// </summary>
-        public static string InvalidPermissionCode {
-            get {
-                return ResourceManager.GetString("InvalidPermissionCode", resourceCulture);
             }
         }
         
@@ -286,15 +223,6 @@ namespace Common {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to بین ۱ تا ۵۰۰ کد مجوز ارسال کنید..
-        /// </summary>
-        public static string PermissionCountOutOfRange {
-            get {
-                return ResourceManager.GetString("PermissionCountOutOfRange", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to قیمت.
         /// </summary>
         public static string Price {
@@ -345,15 +273,6 @@ namespace Common {
         public static string Sell {
             get {
                 return ResourceManager.GetString("Sell", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to کلید احرازهویت مبدأ.
-        /// </summary>
-        public static string SourceApiKey {
-            get {
-                return ResourceManager.GetString("SourceApiKey", resourceCulture);
             }
         }
         

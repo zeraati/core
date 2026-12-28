@@ -195,9 +195,6 @@
   <data name="AppName" xml:space="preserve">
     <value>نام برنامه</value>
   </data>
-  <data name="ApiKeyId" xml:space="preserve">
-    <value>شناسه کلید احرازهویت</value>
-  </data>
   <data name="SourceApiKey" xml:space="preserve">
     <value>کلید احرازهویت مبدأ</value>
   </data>
@@ -213,9 +210,6 @@
   <data name="Payload" xml:space="preserve">
     <value>محتوای پیام</value>
   </data>
-  <data name="ApplicationId" xml:space="preserve">
-    <value>شناسه برنامه</value>
-  </data>
   <data name="Validation_MaxLength" xml:space="preserve">
     <value>حداکثر طول {0} برابر {1} کاراکتر است.</value>
   </data>
@@ -227,24 +221,6 @@
   </data>
   <data name="Password" xml:space="preserve">
     <value>رمز عبور</value>
-  </data>
-  <data name="PermissionCountOutOfRange" xml:space="preserve">
-    <value>بین ۱ تا ۵۰۰ کد مجوز ارسال کنید.</value>
-  </data>
-  <data name="InvalidPermissionCode" xml:space="preserve">
-    <value>کد مجوز باید حداکثر ۱۶۰ نویسه از حروف لاتین، عدد، نقطه، خط تیره یا زیرخط باشد.</value>
-  </data>
-  <data name="CannotReplacePermissionsFromEmptySource" xml:space="preserve">
-    <value>کاربر مبدأ هیچ دسترسی‌ای ندارد؛ جایگزینی دسترسی‌های مقصد انجام نشد.</value>
-  </data>
-  <data name="InvalidApplicationName" xml:space="preserve">
-    <value>نام برنامه باید ۱ تا {0} نویسه لاتین، عدد، خط تیره یا زیرخط باشد.</value>
-  </data>
-  <data name="ApplicationHasDefinedPermissions" xml:space="preserve">
-    <value>برای این برنامه دسترسی تعریف شده است؛ تغییر نام یا حذف برنامه امکان‌پذیر نیست.</value>
-  </data>
-  <data name="CannotReplaceAppPermissionsFromEmptySource" xml:space="preserve">
-    <value>برنامهٔ مبدأ هیچ دسترسی‌ای ندارد؛ جایگزینی دسترسی‌های مقصد انجام نشد.</value>
   </data>
   <data name="InvalidApiKey" xml:space="preserve">
     <value>کلید دسترسی نامعتبر است.</value>
