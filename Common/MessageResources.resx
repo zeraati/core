@@ -213,9 +213,15 @@
   <data name="Payload" xml:space="preserve">
     <value>محتوای پیام</value>
   </data>
-  <data name="ApplicationId" xml:space="preserve"><value>شناسه برنامه</value></data>
-  <data name="Validation_MaxLength" xml:space="preserve"><value>حداکثر طول {0} برابر {1} کاراکتر است.</value></data>
-  <data name="LoginLockout" xml:space="preserve"><value>ورود موقتاً مسدود شده است. لطفاً {0} دقیقه دیگر تلاش کنید.</value></data>
+  <data name="ApplicationId" xml:space="preserve">
+    <value>شناسه برنامه</value>
+  </data>
+  <data name="Validation_MaxLength" xml:space="preserve">
+    <value>حداکثر طول {0} برابر {1} کاراکتر است.</value>
+  </data>
+  <data name="LoginLockout" xml:space="preserve">
+    <value>ورود موقتاً مسدود شده است. لطفاً {0} دقیقه دیگر تلاش کنید.</value>
+  </data>
   <data name="InvalidMobileFormat" xml:space="preserve">
     <value>شماره موبایل باید ۱۱ رقمی باشد و با ۰۹ شروع شود.</value>
   </data>
@@ -239,5 +245,8 @@
   </data>
   <data name="CannotReplaceAppPermissionsFromEmptySource" xml:space="preserve">
     <value>برنامهٔ مبدأ هیچ دسترسی‌ای ندارد؛ جایگزینی دسترسی‌های مقصد انجام نشد.</value>
+  </data>
+  <data name="InvalidApiKey" xml:space="preserve">
+    <value>کلید دسترسی نامعتبر است.</value>
   </data>
 </root>
