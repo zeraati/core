@@ -12,7 +12,4 @@ public static class HttpContextExtension
             && string.Equals(authorization.Scheme, Authentication.JwtBearerScheme, StringComparison.OrdinalIgnoreCase);
         return isBearer ? authorization?.Parameter : null;
     }
-
-    public static string? ApiKey(this HttpContext context)
-        => context.Request.Headers["x-api-key"].ToString();
 }

@@ -11,7 +11,7 @@ public class BrokerService(HttpClientService httpClient) : IScoped
     public async Task Publish(string topic, object payload, HttpContext httpContext, CancellationToken cancellation)
     {
         var request = new HttpClientRequest(HttpMethod.Post, BrokerUrl + "publish");
-        request.Body = new { topic, payload=Json.Serialize(payload), token = httpContext.Request.Headers.Authorization.ToString(), apiKey = httpContext.ApiKey() };
+        //request.Body = new { topic, payload=Json.Serialize(payload), token = httpContext.Request.Headers.Authorization.ToString(), apiKey = httpContext.ApiKey() };
         var response=await httpClient.Send(request, cancellation);
     }
 }

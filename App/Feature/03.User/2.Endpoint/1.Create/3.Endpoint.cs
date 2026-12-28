@@ -4,7 +4,7 @@ using Microsoft.Data.SqlClient;
 
 namespace App.Endpoint;
 
-public class UserCreate(AppDbContext db, BrokerService brokerService, ILogger<UserCreate> logger) : FastEndpoint<UserCreateRequest, long>
+public class UserCreate(AppDbContext db, ILogger<UserCreate> logger) : FastEndpoint<UserCreateRequest, long>
 {
     public override void Configure()
     {
@@ -20,7 +20,6 @@ public class UserCreate(AppDbContext db, BrokerService brokerService, ILogger<Us
         var saved = await SaveUser(user, command.Mobile, cancellation);
         if (saved == false) return;
 
-        //await brokerService.Publish(nameof(UserCreate),user, HttpContext, cancellation);
         await Send.Success(user.Id, Message.Created, cancellation);
     }
 
