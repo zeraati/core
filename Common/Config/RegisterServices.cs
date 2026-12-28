@@ -5,6 +5,7 @@ using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.DependencyInjection;
 using Common.Broker;
 using Common.Auth;
+using Microsoft.AspNetCore.Authentication;
 
 namespace Common;
 

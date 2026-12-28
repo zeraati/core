@@ -3,12 +3,10 @@ global using FastEndpoints;
 global using Microsoft.EntityFrameworkCore;
 
 using App;
-using App.Feature;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services
-    .AddApplicationService(AppConfig.CorsOrigins)
-    .AddAuthApiKeyConfig<ApiKeyHandler>()
+    .AddApplicationService<ApiKeyHandler>(AppConfig.CorsOrigins)
     .AddDbConfig<AppDbContext>(builder.Configuration)
     .AddLoginRateLimit();
 

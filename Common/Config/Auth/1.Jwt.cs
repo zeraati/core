@@ -11,6 +11,7 @@ public static partial class ServiceConfig
 
     public static IServiceCollection AddAuthConfig(this IServiceCollection services)
     {
+        // jwt private key
         var key = "jwt-private-key.pem";
         if (File.Exists(key))
         {
@@ -25,6 +26,7 @@ public static partial class ServiceConfig
             });
         }
 
+        // jwt public key
         key = "jwt-public-key.pem";
         if (File.Exists(key))
         {
@@ -36,6 +38,7 @@ public static partial class ServiceConfig
             });
         }
 
+        // jwt config
         services.AddAuthenticationJwtBearer(x => { },
             y =>
             {
