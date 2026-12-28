@@ -231,4 +231,7 @@
   <data name="Name" xml:space="preserve">
     <value>نام</value>
   </data>
+  <data name="RoleId" xml:space="preserve">
+    <value>شناسه نقش</value>
+  </data>
 </root>

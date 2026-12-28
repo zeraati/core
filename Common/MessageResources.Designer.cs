@@ -286,6 +286,15 @@ namespace Common {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to شناسه نقش.
+        /// </summary>
+        public static string RoleId {
+            get {
+                return ResourceManager.GetString("RoleId", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to فروش.
         /// </summary>
         public static string Sell {
