@@ -70,6 +70,15 @@ namespace Common {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to شناسه برنامه.
+        /// </summary>
+        public static string ApplicationId {
+            get {
+                return ResourceManager.GetString("ApplicationId", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to نام برنامه.
         /// </summary>
         public static string AppName {

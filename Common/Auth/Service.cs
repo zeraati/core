@@ -6,9 +6,9 @@ namespace Common.Auth;
 
 public class AuthService(IHttpClientFactory clients) : IScoped
 {
-    public async Task SyncPermissions(Uri endpoint, string apiKey, EndpointDataSource dataSource, CancellationToken cancellation)
+    public async Task SyncPermissions(Uri endpoint, string app, EndpointDataSource dataSource, CancellationToken cancellation)
     {
-        var permissions = GetPermissions(dataSource);
+        var permissions = GetPermissions(dataSource, app);
 
         using var client = clients.CreateClient();
 
@@ -21,11 +21,12 @@ public class AuthService(IHttpClientFactory clients) : IScoped
         response.EnsureSuccessStatusCode();
     }
 
-    public static string[] GetPermissions(EndpointDataSource dataSource)
+    public static string[] GetPermissions(EndpointDataSource dataSource,string app)
     {
         var endpoints = dataSource.Endpoints.Select(x => x.Metadata.GetMetadata<EndpointDefinition>()).OfType<EndpointDefinition>();
         var endpointsWithPermissions = endpoints.Where(x => x.AllowedPermissions?.Count > 0);
-        var permissions = endpointsWithPermissions.SelectMany(x => x.AllowedPermissions!).OrderBy(x => x).ToArray();
+        var permissions = endpointsWithPermissions.SelectMany(x =>x.AllowedPermissions!)
+            .Select(x=> app + "." +x).OrderBy(x => x).ToArray();
         return permissions;
     }
 }

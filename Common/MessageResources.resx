@@ -234,4 +234,7 @@
   <data name="RoleId" xml:space="preserve">
     <value>شناسه نقش</value>
   </data>
+  <data name="ApplicationId" xml:space="preserve">
+    <value>شناسه برنامه</value>
+  </data>
 </root>
