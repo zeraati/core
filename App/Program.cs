@@ -6,9 +6,8 @@ using App;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services
-    .AddApplicationService<ApiKeyHandler>(AppConfig.CorsOrigins)
-    .AddDbConfig<AppDbContext>(builder.Configuration)
-    .AddLoginRateLimit();
+    .AddApplicationService(AppConfig.CorsOrigins)
+    .AddDbConfig<AppDbContext>(builder.Configuration);
 
 
 var app = builder.Build();

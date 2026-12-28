@@ -15,7 +15,7 @@ public class AuthService(IHttpClientFactory clients) : IScoped
         var body = new { permissions };
         var content = JsonContent.Create(body);
         using var request = new HttpRequestMessage(HttpMethod.Post, endpoint){Content = content};
-        request.Headers.Add(Authentication.ApiKeyHeader, apiKey);
+        //request.Headers.Add(Authentication.ApiKeyHeader, apiKey);
 
         using var response = await client.SendAsync(request, cancellation);
         response.EnsureSuccessStatusCode();

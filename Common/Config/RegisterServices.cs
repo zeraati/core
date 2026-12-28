@@ -1,11 +1,11 @@
-﻿using FastEndpoints;
-using System.Reflection;
+﻿using Common.Auth;
+using Common.Broker;
+using FastEndpoints;
 using Common.HttpClient;
+using System.Reflection;
+using FastEndpoints.Swagger;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.DependencyInjection;
-using Common.Broker;
-using Common.Auth;
-using Microsoft.AspNetCore.Authentication;
 
 namespace Common;
 
@@ -22,7 +22,7 @@ public static partial class ServiceConfig
             .AddHttpContextAccessor()
             .AddHttpClient<HttpClientService>().Services
             .AddAuthConfig()
-            .AddSwaggerConfig(addApiKey:true);
+            .SwaggerDocument();
 
         services.AddHttpClient();
         services.AddScoped<AuthService>();
