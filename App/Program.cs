@@ -11,7 +11,7 @@ builder.Services
 
 
 var app = builder.Build();
-app.UseApplicationPipeline(AppConfig.AppName, enableRateLimiting: true);
+app.UseApplicationPipeline(AppConfig.AppName);
 app.Run();
 
 
