@@ -13,6 +13,7 @@
 - Do not use the `sealed` modifier on classes unless explicitly required.
 - By default, order all lists returned by APIs and services by `Id` in descending order, unless explicitly specified otherwise.
 - Always use `x` as the first lambda parameter, `y` as the second, and `z` for subsequent nested parameters.
+- Use LINQ method syntax with lambda expressions for EF Core queries instead of query syntax (`from`, `join`, `where`, and `select`).
 - Prefer `nameof(...)` over hard-coded strings when referring to C# identifiers, such as a type, member, or parameter name. Use the same identifier at definition and consumption sites for internal names tied to a symbol.
 - Avoid hard-coded strings for application identifiers and repeated values. Use named constants for fixed values, configuration for environment-dependent values, and `.resx` for user-facing messages. Keep external contract values stable; do not derive them with `nameof(...)` if a code rename would change the contract.
 - Keep all validation logic in separate validator files.
@@ -32,6 +33,7 @@
 
 # Feature-Based Architecture
 
+- Number feature folders and their nested folders and files according to the existing project structure and ordering conventions (for example, `01.Auth`, `1.Domain`, and `1.Request.cs`). Continue the existing sequence when adding new items.
 - Organize code by feature, keeping each feature's Domain, Endpoints, and Services within its own directory.
 - Organize FastEndpoints APIs under `Endpoint/{Operation}/`, keeping requests, responses, and validators close to their endpoints.
 - Keep validation and endpoint logic independent: validators must not depend on endpoint logic, and endpoints must not depend on any state prepared by validators. Do not pass entities, computed values, or other data from a validator to an endpoint through `HttpContext.Items`, scoped services, or any other shared state. If both layers need the same data, each obtains it independently.
@@ -40,3 +42,7 @@
 
 - When I say "کامیت", inspect all changes and create a separate commit for each logical topic, staging individual hunks where necessary and reviewing each staged diff before committing.
 - After committing, pull and push the current branch without force pushing.
+
+# Publish Workflow
+
+- When I say "پابلیش", run `dotnet publish` without arguments from the `App` directory, then run `deploy.bat` from the publish output directory using the Windows command shell. Handle its pauses and report any failure.
