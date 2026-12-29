@@ -13,6 +13,7 @@ public class ApplicationLog:BaseEntity
         Message = message;
         Exception = exception?.ToString();
     }
+    private ApplicationLog() { }
 
     [MaxLength(500)]
     public string Level { get; set; } = null!;
