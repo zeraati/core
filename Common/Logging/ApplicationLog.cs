@@ -12,6 +12,7 @@ public class ApplicationLog:BaseEntity
         Category = category;
         Message = message;
         Exception = exception?.ToString();
+        ModifiedAt = DateTime.UtcNow;
     }
     private ApplicationLog() { }
 
