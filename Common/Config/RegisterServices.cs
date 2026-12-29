@@ -1,11 +1,12 @@
 ﻿using Common.Auth;
 using Common.Broker;
-using FastEndpoints;
 using Common.HttpClient;
-using System.Reflection;
+using FastEndpoints;
 using FastEndpoints.Swagger;
-using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
+using System.Reflection;
 
 namespace Common;
 
@@ -27,6 +28,7 @@ public static partial class ServiceConfig
         services.AddHttpClient();
         services.AddScoped<AuthService>();
         services.AddScoped<BrokerService>();
+
         foreach (var assembly in assemblies.Append(Assembly.GetCallingAssembly()).Distinct())
         {
             var types = assembly.GetTypes().Where(x => x.IsClass && !x.IsAbstract).ToList();
