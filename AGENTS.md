@@ -46,3 +46,4 @@
 # Publish Workflow
 
 - When I say "پابلیش", run `dotnet publish` without arguments from the `App` directory, then run `deploy.bat` from the publish output directory using the Windows command shell. Handle its pauses and report any failure.
+- If .NET telemetry fails due to restricted registry access, retry with `DOTNET_CLI_TELEMETRY_OPTOUT=1` set for that process.
