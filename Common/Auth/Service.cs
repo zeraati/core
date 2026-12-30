@@ -1,24 +1,19 @@
+using Common.HttpClient;
 using FastEndpoints;
-using System.Net.Http.Json;
 using Microsoft.AspNetCore.Routing;
 
 namespace Common.Auth;
 
-public class AuthService(IHttpClientFactory clients) : IScoped
+public class AuthService(HttpClientService clientService) : IScoped
 {
-    public async Task SyncPermissions(Uri endpoint, EndpointDataSource dataSource, CancellationToken cancellation)
+    public async Task SyncPermissions(string url, EndpointDataSource dataSource, CancellationToken cancellation)
     {
-        var permissions = GetPermissions(dataSource);
+        url += "api/permission";
+        var request = new HttpClientRequest(HttpMethod.Post, url);
+        request.Body= GetPermissions(dataSource);
+        request.CreateRequest(out var bodyJson);
 
-        using var client = clients.CreateClient();
-
-        var body = new { permissions };
-        var content = JsonContent.Create(body);
-        using var request = new HttpRequestMessage(HttpMethod.Post, endpoint){Content = content};
-        //request.Headers.Add(Authentication.ApiKeyHeader, apiKey);
-
-        using var response = await client.SendAsync(request, cancellation);
-        response.EnsureSuccessStatusCode();
+        var a=await clientService.Send<object>(request, cancellation);
     }
 
     public static string[] GetPermissions(EndpointDataSource dataSource)
