@@ -11,7 +11,6 @@ public class HttpClientRequest
     public string Url { get; private set; }
     public object? Body { get; set; }
     public string? Token { get; set; }
-    public string? ApiKey { get; set; }
 
     public HttpRequestMessage CreateRequest(out string? bodyJson)
     {
@@ -22,7 +21,6 @@ public class HttpClientRequest
         if (bodyJson is not null) request.Content = new StringContent(bodyJson, Encoding.UTF8, "application/json");
 
         if (Token != null) request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", Token);
-        if (ApiKey != null) request.Headers.Add("X-Api-Key", ApiKey);
 
         return request;
     }
