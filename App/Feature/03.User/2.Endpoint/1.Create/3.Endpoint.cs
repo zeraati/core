@@ -1,5 +1,4 @@
 using App.Domain;
-using Common.Broker;
 using Microsoft.Data.SqlClient;
 
 namespace App.Endpoint;
