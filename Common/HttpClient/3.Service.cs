@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using Microsoft.Extensions.Logging;
 
 namespace Common.HttpClient;
@@ -15,10 +15,11 @@ public partial class HttpClientService(ILogger<HttpClientService> logger, System
         return Core<HttpClientResponse>(clientRequest, cancellation);
     }
 
+
     public async Task<Response> Core<Response>(HttpClientRequest clientRequest, CancellationToken cancellation)
         where Response : HttpClientResponse, new()
     {
-        using var request = clientRequest.CreateRequest(out var bodyJson);
+        var (request, bodyJson) = await CreateRequest(clientRequest, cancellation);
         LogRequest(request, bodyJson);
 
         var watch = Stopwatch.StartNew();
@@ -48,3 +49,4 @@ public partial class HttpClientService(ILogger<HttpClientService> logger, System
         return clientResponse;
     }
 }
+

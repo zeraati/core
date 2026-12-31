@@ -30,8 +30,7 @@ public class HttpClientResponse<TResponse> : HttpClientResponse
         await base.Set(response, cancellation);
         if (IsSuccess == false || ResponseContent.Empty()) return;
 
-        string? provider = typeof(TResponse).FullName?.Contains("Bale.") == true ? "bale": null;
-        try { Response = Json.Deserialize<TResponse>(ResponseContent,provider); }
+        try { Response = Json.Deserialize<TResponse>(ResponseContent); }
         catch (JsonException exception) { ResponseContent = $"Deserialization failed: {exception.Message}, ResponseContent: {ResponseContent}"; }
     }
 

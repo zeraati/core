@@ -6,13 +6,12 @@ namespace Common.Auth;
 
 public class AuthService(HttpClientService clientService) : IScoped
 {
-    public async Task SyncPermissions(string url, EndpointDataSource dataSource, CancellationToken cancellation)
+    public async Task SyncPermissions(string url,string apikey, EndpointDataSource dataSource, CancellationToken cancellation)
     {
-        url += "api/permission";
-        var request = new HttpClientRequest(HttpMethod.Post, url);
-        request.Body= GetPermissions(dataSource);
-        request.CreateRequest(out var bodyJson);
-
+        var request = new HttpClientRequest(HttpMethod.Post, url +"api/permission");
+        request.Body=new { Permissions = GetPermissions(dataSource) };
+        request.ApiKey = apikey;
+        request.AuthUrl = url;
         var a=await clientService.Send<object>(request, cancellation);
     }
 
