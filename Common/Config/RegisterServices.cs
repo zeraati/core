@@ -1,12 +1,11 @@
 ﻿using Common.Auth;
 using Common.Broker;
-using Common.HttpClient;
 using FastEndpoints;
-using FastEndpoints.Swagger;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Hosting;
-using Microsoft.Extensions.Logging;
+using Common.HttpClient;
 using System.Reflection;
+using FastEndpoints.Swagger;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace Common;
 
@@ -41,6 +40,10 @@ public static partial class ServiceConfig
             var scopedServices = types.Where(x => typeof(IScoped).IsAssignableFrom(x));
             foreach (var service in scopedServices) services.AddScoped(service);
 
+            // Transient Services
+            var transientServices = types.Where(x => typeof(ITransient).IsAssignableFrom(x));
+            foreach (var service in transientServices) services.AddTransient(service);
+
             // Hosted Services
             var hostedServices = types.Where(x =>typeof(BackgroundService).IsAssignableFrom(x));
             foreach (var service in hostedServices) services.AddSingleton(typeof(IHostedService), service);
@@ -52,3 +55,4 @@ public static partial class ServiceConfig
 
 public interface ISingleton { }
 public interface IScoped { }
+public interface ITransient { }
