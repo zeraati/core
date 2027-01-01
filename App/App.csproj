@@ -5,7 +5,7 @@
 		<Nullable>enable</Nullable>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<SatelliteResourceLanguages>en</SatelliteResourceLanguages>
-		<EnableCleanPublish>false</EnableCleanPublish>
+		<EnableCleanPublish>true</EnableCleanPublish>
 		<IsTransformWebConfigDisabled>$(EnableCleanPublish)</IsTransformWebConfigDisabled>
 	</PropertyGroup>
 

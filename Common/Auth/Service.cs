@@ -12,7 +12,7 @@ public class AuthService(HttpClientService clientService) : IScoped
         request.Body=new { Permissions = GetPermissions(dataSource) };
         request.ApiKey = apikey;
         request.AuthUrl = authUrl;
-        var a=await clientService.Send<object>(request, cancellation);
+        await clientService.Send(request, cancellation);
     }
 
     public static string[] GetPermissions(EndpointDataSource dataSource)
