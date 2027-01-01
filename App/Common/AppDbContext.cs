@@ -14,6 +14,7 @@ public class AppDbContext : DbContext
     {
         base.OnModelCreating(modelBuilder);
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
+        modelBuilder.Entity<ApplicationLog>();
 
         // logging
         //var userType = modelBuilder.Model.FindEntityType(typeof(User));
