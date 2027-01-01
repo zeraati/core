@@ -364,3 +364,5 @@ FodyWeavers.xsd
 
 !*User/
 !*User/**
+/App/jwt-private-key.pem
+/App/jwt-public-key.pem
