@@ -1,3 +1,4 @@
+using Common.Extension;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 
@@ -16,7 +17,7 @@ public class ModifiedAtInterceptor : SaveChangesInterceptor
     {
         if (context == null) return;
 
-        var now = DateTime.UtcNow;
+        var now = DateTime.IranNow;
         foreach (var entry in context.ChangeTracker.Entries<BaseEntity>())
         {
             if (entry.State == EntityState.Added || entry.State == EntityState.Modified)
