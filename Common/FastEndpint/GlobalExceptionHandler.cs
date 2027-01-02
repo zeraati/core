@@ -24,7 +24,7 @@ public static class GlobalExceptionHandler
                 logger.LogException(exception);
                 ctx.Response.StatusCode = StatusCodes.Status500InternalServerError;
 
-                var message = useGenericReason ? "An unexpected error has occurred." : exception.Message;
+                var message = useGenericReason ? Message.AnUnexpectedErrorHasOccurred : exception.Message;
                 var response = Response.Fail(message);
                 await ctx.Response.WriteAsJsonAsync(response, cancellationToken: ctx.RequestAborted);
             });

@@ -61,6 +61,15 @@ namespace Common {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to در پردازش درخواست خطایی رخ داده است..
+        /// </summary>
+        public static string AnUnexpectedErrorHasOccurred {
+            get {
+                return ResourceManager.GetString("AnUnexpectedErrorHasOccurred", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to کلید احرازهویت.
         /// </summary>
         public static string ApiKey {

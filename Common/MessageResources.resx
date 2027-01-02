@@ -237,4 +237,7 @@
   <data name="ApplicationId" xml:space="preserve">
     <value>شناسه برنامه</value>
   </data>
+  <data name="AnUnexpectedErrorHasOccurred" xml:space="preserve">
+    <value>در پردازش درخواست خطایی رخ داده است.</value>
+  </data>
 </root>
