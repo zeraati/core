@@ -22,7 +22,7 @@
 
 	<Target Name="CleanPublishFiles" AfterTargets="Publish" Condition="'$(EnableCleanPublish)' == 'true' and '$(PublishDir)' != '' and Exists('$(PublishDir)')">
 		<ItemGroup>
-			<FilesToDelete Include="$(PublishDir)*" Exclude="$(PublishDir)App*;$(PublishDir)Common.dll;$(PublishDir)deploy.bat" />
+			<FilesToDelete Include="$(PublishDir)*" Exclude="$(PublishDir)App*;$(PublishDir)Common*;$(PublishDir)deploy.bat" />
 			<FilesToDelete Include="$(PublishDir)appsettings.json;$(PublishDir)appsettings.Development.json" />
 		</ItemGroup>
 		<Delete Files="@(FilesToDelete)" />
