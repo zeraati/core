@@ -1,4 +1,5 @@
 using Common.Entity;
+using Common.Extension;
 using Microsoft.Extensions.Logging;
 using System.ComponentModel.DataAnnotations;
 
@@ -12,7 +13,7 @@ public class ApplicationLog:BaseEntity
         Category = category;
         Message = message;
         Exception = exception?.ToString();
-        ModifiedAt = DateTime.UtcNow;
+        ModifiedAt = DateTime.IranNow;
     }
     private ApplicationLog() { }
 
